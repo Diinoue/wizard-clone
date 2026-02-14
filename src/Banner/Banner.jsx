@@ -12,10 +12,6 @@ function Banner () {
 
     let [bannerIndex, setBannerIndex] = useState(0);
 
-    let [bannerTitle, setBannerTitle] = useState("");
-    let [bannerDescription, setBannerDescription] = useState("");
-    let [bannerImg, setBannerImg] = useState("");
-    
     /* Variável de estado banners */
     const [banners, setBanners] = useState([
         {
@@ -39,34 +35,31 @@ function Banner () {
     
     /* useEffect para atualizar o banner com o passar do tempo */
     useEffect(() => {
-        setTimeout(() => {
-            bannerIndex < 2? setBannerIndex(bannerIndex + 1) : setBannerIndex(0);        
-             
-            setBannerTitle(banners[bannerIndex].title);
-            setBannerDescription(banners[bannerIndex].description);
-            setBannerImg(banners[bannerIndex].img); 
-             console.log(banners[bannerIndex].title);
-            
-            // if (bannerIndex >= 2) setBannerIndex(0);  // COMENTADO TEMPORARIAMENTE, RETORNAR CASO PRECISO
-            console.log(`Banner index mudou: ${bannerIndex}`)
-            console.log(`BannerTitle: ${bannerTitle}, BannerDescription: ${bannerDescription}, Bannerimg: ${bannerImg}`);
-        }, 5000)        
-
-        console.log(`BannerTitle: ${bannerTitle}, BannerDescription: ${bannerDescription}, Bannerimg: ${bannerImg}`);
+        
+        let bannerTimer = setTimeout(() => {
+            setBannerIndex((b) => b + 1);
+            if (bannerIndex === 2) setBannerIndex(0);            
+        }, 5000)
+        console.log(`BannerTitle: ${banners[bannerIndex].title}, BannerDescription: ${banners[bannerIndex].description}, Bannerimg: ${banners[bannerIndex].img}`);
+        console.log(`index: ${bannerIndex}`); 
+        return () => {
+            clearTimeout(bannerTimer);
+        }
+        
     }, [bannerIndex])
 
     // FUNÇÕES DO BANNER -=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=-
 
     /* Retorna para o banner anterior */
     function handlePreviousBanner() {
-        if (bannerIndex - 1 < 0) {
-            console.log(`vai dar merda. retornando cedo ${bannerIndex}, ${bannerIndex - 1}`);
-            return;
-        }
-        
-
-        setBannerIndex(bannerIndex - 1);
+        if (bannerIndex - 1 < 0) return;
+        setBannerIndex((b) => b - 1);
         console.log(`Foi: ${bannerIndex}, ${bannerIndex - 1}`)
+    }
+
+    function handleNextBanner() {
+        if (bannerIndex + 1 > 2) return;
+        setBannerIndex((b) => b + 1);
     }
     
     // HTML -=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=-
@@ -74,14 +67,14 @@ function Banner () {
         <div className={styles.container}>
 
     <div className={styles.arrowLeft} onClick={() => handlePreviousBanner()}> <img src={arrowLeft}></img> </div>
-    <div className={styles.arrowRight}> <img src={arrowRight}></img> </div>
+    <div className={styles.arrowRight} onClick={() => handleNextBanner()}> <img src={arrowRight}></img> </div>
 
-    <img className={styles.banner} src={bannerImg}></img>
+    <img className={styles.banner} src={banners[bannerIndex].img}></img>
 
         <div className={styles.card}>
-            <h1 class={styles.cardTitle}>{bannerTitle}</h1>
+            <h1 class={styles.cardTitle}>{banners[bannerIndex].title}</h1>
             <div className={styles.cardText}>
-                <p class={styles.cardText}>{bannerDescription}</p>
+                <p class={styles.cardText}>{banners[bannerIndex].description}</p>
                 <button class={styles.cardButton}>BUY NOW</button>
             </div>
         </div>
