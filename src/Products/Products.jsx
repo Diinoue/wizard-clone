@@ -9,8 +9,6 @@ import skates from '../assets/products/skates.jpg'
 import socks from '../assets/products/socks.jpg'
 import wheels from '../assets/products/wheels.jpg'
 
-
-
 export default function Products () {
     
         /* Produtos */
@@ -48,36 +46,13 @@ export default function Products () {
 
     
     return (
-        <div className={styles.productContainer}>
-            <div className={styles.productItem}>
-                <img className={styles.productImg} src={skates}></img>
-                <p className={styles.productName}>Skates</p>
-            </div>
-        
-            <div className={styles.productItem}>
-                <img className={styles.productImg} src={boots}></img>
-                <p className={styles.productName}>Boots</p>
-            </div>
-            
-            <div className={styles.productItem}>
-                <img className={styles.productImg} src={liners}></img>
-                <p className={styles.productName}>Liners</p>
-            </div>
-        
-            <div className={styles.productItem}>
-                <img className={styles.productImg} src={frames}></img>
-                <p className={styles.productName}>Frames</p>
-            </div>
-                    
-            <div className={styles.productItem}>
-                <img className={styles.productImg} src={wheels}></img>
-                <p className={styles.productName}>Wheels</p>
-            </div>
-        
-            <div className={styles.productItem}>
-                <img className={styles.productImg} src={socks}></img>
-                <p className={styles.productName}>Socks</p>
-            </div>
+        <div className={styles.productContainer}>      
+            <ProductIcon className={styles.productItem} image={skates} text={"Skates"}/>
+            <ProductIcon className={styles.productItem} image={boots} text={"Boots"}/>
+            <ProductIcon className={styles.productItem} image={liners} text={"Liners"}/>        
+            <ProductIcon className={styles.productItem} image={frames} text={"Frames"}/>
+            <ProductIcon className={styles.productItem} image={wheels} text={"Wheels"}/>
+            <ProductIcon className={styles.productItem} image={socks} text={"Socks"}/>
         </div>
     )
 }
