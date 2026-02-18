@@ -1,6 +1,7 @@
 import Message from "./Message/Message"
 import TopBar from "./TopBar/Topbar"
 import Banner from "./Banner/Banner"
+import Products from "./Products/Products"
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
     <Message/>
     <TopBar/>
     <Banner/>
+    <Products/>
     </>
   )
 }

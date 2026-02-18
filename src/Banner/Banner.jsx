@@ -7,7 +7,6 @@ import banner4 from '../assets/banner/banner4.jpg'
 import arrowLeft from '../assets/arrowLeft.png'
 import arrowRight from '../assets/arrowRight.png'
 
-
 function Banner () {
 
     let [bannerIndex, setBannerIndex] = useState(0);
